@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>महाराष्ट्र पोलीस भरती परीक्षा पोर्टल</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Yatra+One&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --navy-dark: #09111e;
+      --navy-card: #131f33;
+      --navy-card-hover: #1b2a45;
+      --gold-primary: #f59e0b;
+      --gold-light: #fbbf24;
+      --border-color: rgba(245, 158, 11, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --btn-blue: #1d4ed8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: var(--navy-dark);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    .top-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #1e3a8a, var(--gold-primary), #1e3a8a);
+      z-index: 100;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 740px;
+      background: var(--navy-card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--border-color);
+      position: relative;
+    }
+    .hidden { display: none !important; }
+
+    .emblem-wrapper {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .police-emblem-svg {
+      width: 75px;
+      height: 75px;
+      filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.3));
+    }
+    .portal-title {
+      font-family: 'Yatra One', cursive;
+      font-size: 24px;
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .portal-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .motto-banner {
+      font-family: 'Rozha One', serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #93c5fd;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .input-field-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .input-box {
+      width: 100%;
+      height: 50px;
+      padding: 0 45px 0 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(10, 16, 26, 0.95);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .input-box:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+    }
+    .pass-toggle-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .btn-action {
+      width: 100%;
+      height: 48px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4);
+    }
+    .btn-action:hover { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .btn-action:active { transform: scale(0.98); }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .topic-card {
+      background: rgba(10, 16, 26, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .topic-card:hover {
+      border-color: var(--gold-primary);
+      background: var(--navy-card-hover);
+    }
+    .topic-card.completed {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .topic-card h3 {
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .topic-card p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mega-exam-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(30, 58, 138, 0.3));
+      border: 2px dashed var(--gold-primary);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mega-exam-card.locked {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(10, 16, 26, 0.4);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .exam-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .badge-sub {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold-light);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .timer-display {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: monospace;
+    }
+    .q-counter {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--btn-blue), var(--gold-primary));
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+    .options-group {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+    .option-row {
+      background: rgba(10, 16, 26, 0.7);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+    .option-row:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(27, 42, 69, 0.5);
+    }
+    .option-row.selected {
+      border-color: var(--gold-primary);
+      background: rgba(245, 158, 11, 0.15);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .diagram-display {
+      background: #060b12;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .score-banner {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-align: center;
+      margin: 12px 0;
+    }
+    .review-scroll-container {
+      max-height: 58vh;
+      overflow-y: auto;
+      margin: 14px 0;
+      padding-right: 4px;
+    }
+    .review-card {
+      background: rgba(10, 16, 26, 0.6);
+      border-left: 4px solid var(--danger);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .correct-txt { color: var(--success); font-weight: 700; margin-top: 4px; }
+    .wrong-txt { color: var(--danger); font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="top-strip"></div>
+
+<div class="main-container" id="mainContainer">
+
+  <div class="emblem-wrapper">
+    <svg class="police-emblem-svg" viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="gradStar" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef08a" />
+          <stop offset="100%" stop-color="#ca8a04" />
+        </radialGradient>
+      </defs>
+      <path d="M50 4 L86 18 L86 52 C86 74 50 96 50 96 C50 96 14 74 14 52 L14 18 Z" fill="#0f2347" stroke="#eab308" stroke-width="2.5" />
+      <circle cx="50" cy="44" r="22" fill="#0a162d" stroke="#ca8a04" stroke-width="1.5" />
+      <polygon points="50,25 55,38 69,38 58,47 62,60 50,52 38,60 42,47 31,38 45,38" fill="url(#gradStar)" stroke="#a16207" stroke-width="0.5" />
+      <path d="M22 78 Q50 72 78 78 Q50 86 22 78 Z" fill="#b91c1c" stroke="#fef08a" stroke-width="0.7"/>
+      <text x="50" y="80" font-size="5.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="'Noto Sans Devanagari'">सद्रक्षणाय खलनिग्रहणाय</text>
+    </svg>
+  </div>
+
+  <!-- 1. Password Verification Screen -->
+  <div id="authScreen">
+    <h1 class="portal-title">महाराष्ट्र पोलीस भरती परीक्षा पोर्टल</h1>
+    <p class="portal-subtitle">अधिकृत ऑनलाइन सराव व मूल्यमापन प्रणाली</p>
+    
+    <div class="motto-banner">
+      "आले तुफान किती जिद्द ना सोडली"
+    </div>
+
+    <div class="input-field-wrap">
+      <input type="password" id="passInput" class="input-box" placeholder="सुरक्षा पासवर्ड टाका..." autocomplete="off">
+      <button type="button" class="pass-toggle-icon" onclick="togglePassVisibility()">👁️</button>
+    </div>
+
+    <button class="btn-action" onclick="verifyCredentials()">प्रवेश करा 🔓</button>
+    <p id="errorMsg" style="color: var(--danger); font-size: 13px; font-weight: 600; text-align: center; margin-top: 10px;"></p>
+  </div>
+
+  <!-- 2. Subjects Menu -->
+  <div id="menuScreen" class="hidden">
+    <h2 class="portal-title">सराव परीक्षा व मुख्य महा-पेपर</h2>
+    <p class="portal-subtitle">सर्व ४ विषय पूर्ण केल्यानंतरच मुख्य पोलीस भरती महा-पेपर अनलॉक होईल</p>
+
+    <div class="topics-grid">
+      <div class="topic-card" id="card_marathi" onclick="loadExamTopic('marathi')">
+        <h3 id="title_marathi">मराठी व्याकरण</h3>
+        <p>स्वर, व्यंजन, नाम, सर्वनाम, विशेषण, विभक्ती (२५ प्रश्न)</p>
+      </div>
+      <div class="topic-card" id="card_maths" onclick="loadExamTopic('maths')">
+        <h3 id="title_maths">अंकगणित</h3>
+        <p>काळ-काम-वेग, दशांश वर्ग/घनमूळ, भागाकार (२५ प्रश्न)</p>
+      </div>
+      <div class="topic-card" id="card_gk" onclick="loadExamTopic('gk')">
+        <h3 id="title_gk">सामान्य ज्ञान (GK)</h3>
+        <p>पोलीस प्रशासन, घटना, इतिहास, भूगोल (२५ प्रश्न)</p>
+      </div>
+      <div class="topic-card" id="card_reasoning" onclick="loadExamTopic('reasoning')">
+        <h3 id="title_reasoning">बुद्धिमत्ता चाचणी</h3>
+        <p>घड्याळ, वेन आकृत्या, तर्कसंगत विश्लेषण (२५ प्रश्न)</p>
+      </div>
+    </div>
+
+    <div class="mega-exam-card locked" id="megaExamCard" onclick="triggerMegaExam()">
+      <h3 style="color: var(--gold-light); font-size: 16px; font-weight: 800;" id="megaTitle">🔒 मुख्य पोलीस भरती महा-पेपर (१०० प्रश्न)</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;" id="megaDesc">अनलॉक करण्यासाठी वरील ४ विषय सोडवणे अनिवार्य आहे. वेळ: ९० मिनिटे</p>
+    </div>
+  </div>
+
+  <!-- 3. Active Quiz Screen -->
+  <div id="quizScreen" class="hidden">
+    <div class="exam-status-bar">
+      <span class="badge-sub" id="topicBadge"></span>
+      <span class="timer-display hidden" id="timerDisplay">90:00</span>
+      <span class="q-counter" id="qProgress">प्रश्न: १ / २५</span>
+    </div>
+    
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <div id="diagramBox" class="hidden diagram-display"></div>
+
+    <div class="question-box" id="qText"></div>
+    <ul class="options-group" id="optionsList"></ul>
+
+    <button class="btn-action" onclick="submitAndNext()">पुढील प्रश्न ➡️</button>
+  </div>
+
+  <!-- 4. Result Screen -->
+  <div id="resultScreen" class="hidden" style="text-align: center;">
+    <h2 class="portal-title">🎯 परीक्षा निकाल पत्रक 🎯</h2>
+    <p class="portal-subtitle">तुमचे एकूण गुण</p>
+    <div class="score-banner" id="finalScore">0 / 25</div>
+    <p id="evalRemark" style="font-size: 14px; margin-bottom: 18px; font-weight: 600;"></p>
+    
+    <div style="display: flex; gap: 10px;">
+      <button class="btn-action" style="background: #334155;" onclick="renderReview()">उत्तरपत्रिका तपासा 🧐</button>
+      <button class="btn-action" onclick="backToMenu()">मुख्य मेनूवर जा 🔄</button>
+    </div>
+  </div>
+
+  <!-- 5. Review Screen -->
+  <div id="reviewScreen" class="hidden">
+    <h2 class="portal-title">उत्तरपत्रिका विश्लेषण</h2>
+    <div class="review-scroll-container" id="reviewContainer"></div>
+    <button class="btn-action" onclick="backToMenu()">मुख्य मेनूवर परत जा 🏠</button>
+  </div>
+
+</div>
+
+<script>
+  let audioCtx = null;
+
+  function initAudioEngine() {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    } catch(e) {
+      console.log("Audio permission pending");
+    }
+  }
+
+  document.addEventListener('touchstart', initAudioEngine, { once: true });
+  document.addEventListener('click', initAudioEngine, { once: true });
+
+  function playTone(type) {
+    initAudioEngine();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.linearRampToValueAtTime(90, now + 0.25);
+      gain.gain.setValueAtTime(0.35, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    }
+  }
+
+  function speakVoice(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      
+      setTimeout(() => {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'mr-IN';
+        utter.rate = 0.95;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+        
+        const voices = window.speechSynthesis.getVoices();
+        const marathiVoice = voices.find(v => v.lang.includes('mr') || v.lang.includes('hi'));
+        if (marathiVoice) utter.voice = marathiVoice;
+
+        window.speechSynthesis.speak(utter);
+      }, 50);
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
+  }
+
+  const EXACT_KEY = "PSI Sahil Tejal Pradip Sankhe";
+
+  function togglePassVisibility() {
+    const input = document.getElementById('passInput');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+
+  function verifyCredentials() {
+    initAudioEngine();
+    const input = document.getElementById('passInput').value;
+    const error = document.getElementById('errorMsg');
+    document.getElementById('passInput').blur();
+
+    if (input === EXACT_KEY) {
+      error.innerText = "";
+      playTone('correct');
+      speakVoice("साहिल सांखे, स्वागत आहे!");
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('menuScreen').classList.remove('hidden');
+    } else {
+      playTone('wrong');
+      speakVoice("अवैध पासवर्ड!");
+      error.innerText = "अवैध पासवर्ड! कृपया अचूक पासवर्ड प्रविष्ट करा.";
+    }
+  }
+
+  const completedSections = {
+    marathi: false,
+    maths: false,
+    gk: false,
+    reasoning: false
+  };
+
+  function updateMenuState() {
+    let allDone = true;
+    for (const key in completedSections) {
+      if (completedSections[key]) {
+        document.getElementById(`card_${key}`).classList.add('completed');
+        document.getElementById(`title_${key}`).innerHTML = `✅ ${topicNames[key]} (पूर्ण)`;
+      } else {
+        allDone = false;
+      }
+    }
+
+    if (allDone) {
+      const mega = document.getElementById('megaExamCard');
+      mega.classList.remove('locked');
+      document.getElementById('megaTitle').innerText = "🔓 मुख्य पोलीस भरती महा-पेपर सुरू करा (१०० प्रश्न)";
+      document.getElementById('megaDesc').innerText = "अभिनंदन! सर्व सराव पूर्ण झाले आहेत. वेळ: ९० मिनिटे";
+    }
+  }
+
+  function backToMenu() {
+    if (timerInterval) clearInterval(timerInterval);
+    document.querySelectorAll('.main-container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('menuScreen').classList.remove('hidden');
+    updateMenuState();
+  }
+
+  const database = {
+    marathi: [
+      { q: "मराठी वर्णमालेत 'अं' व 'अः' या दोन वर्णांना काय म्हटले जाते?", opt: ["स्वर", "स्वरादी", "संयुक्त व्यंजन", "महाप्राण"], ans: 1 },
+      { q: "खालीलपैकी 'मूर्धन्य' गटातील वर्णांचा अचूक संच कोणता?", opt: ["ट, ठ, ड, ढ, ण, र, ष", "त, थ, द, ध, न, ल, स", "च, छ, ज, झ, ञ, य, श", "क, ख, ग, घ, ङ"], ans: 0 },
+      { q: "'क्षण' व 'ज्ञ' या वर्णांचा समावेश आधुनिक वर्णमालेत कशात केला जातो?", opt: ["स्वरादी", "विशेष संयुक्त व्यंजने", "अनुनासिके", "अर्धस्वर"], ans: 1 },
+      { q: "खालीलपैकी 'परसवर्ण' वापरून लिहिलेला योग्य शब्द कोणता?", opt: ["पंडित -> पण्डित", "संयम -> संय्यम", "संसार -> सन्सॉर", "संवाद -> सम्वाद"], ans: 0 },
+      { q: "'विश्वास' हा प्रामाणिक मुलगा आहे. अधोरेखित शब्दाचा नामाचा प्रकार कोणता? ('विश्वास')", opt: ["भाववाचक नाम", "विशेषनाम", "सामान्यनाम", "धातुसाधित नाम"], ans: 1 },
+      { q: "'श्रीमंतांना गर्वाचे घर खाली असते.' या वाक्यात 'श्रीमंतांना' हा शब्द कोणत्या नामासारखा कार्य करतो?", opt: ["विशेषनाम", "भाववाचक नाम", "सामान्यनाम (विशेषणसाधित नाम)", "सर्वनाम"], ans: 2 },
+      { q: "खालीलपैकी 'भाववाचक नाम' नसलेला पर्याय ओळखा.", opt: ["धैर्य", "वात्सल्य", "चतुर", "चातुर्य"], ans: 2 },
+      { q: "मराठी भाषेत मूळ (मूलभूत) सर्वनामे एकूण किती आहेत?", opt: ["६", "७", "८", "९"], ans: 3 },
+      { q: "अर्थानुसार सर्वनामांचे एकूण किती प्रकार पडतात?", opt: ["४", "५", "६", "७"], ans: 2 },
+      { q: "'जे चकाकते ते सोने नसते.' या वाक्यातील 'जे - ते' हे कोणत्या प्रकारची सर्वनामे आहेत?", opt: ["संबंधी आणि दर्शक सर्वनाम", "अनिश्चित सर्वनाम", "आत्मवाचक सर्वनाम", "पुरुषवाचक सर्वनाम"], ans: 0 },
+      { q: "'मी स्वतः त्याच्याशी बोललो.' या वाक्यातील 'स्वतः' हे कोणत्या प्रकारचे सर्वनाम आहे?", opt: ["पुरुषवाचक", "दर्शक", "आत्मवाचक सर्वनाम", "संबंधी"], ans: 2 },
+      { q: "'कोणी काहीही म्हणो, आपण आपले काम करावे.' या वाक्यातील 'कोणी' हे कोणत्या प्रकारचे सर्वनाम आहे?", opt: ["प्रश्नार्थक", "अनिश्चित (सामान्य) सर्वनाम", "संबंधी", "दर्शक"], ans: 1 },
+      { q: "'पिकलेला आंबा गोड असतो.' या वाक्यातील 'पिकलेला' हे कोणत्या प्रकारचे विशेषण आहे?", opt: ["गुणविशेषण", "धातुसाधित विशेषण", "संख्याविशेषण", "नामसाधित विशेषण"], ans: 1 },
+      { q: "'दुहेरी रंग, चौपट मुले' ही कोणत्या प्रकारची संख्याविशेषणे आहेत?", opt: ["गणनावाचक", "क्रमवाचक", "आवृत्तीवाचक", "पृथक्त्ववाचक"], ans: 2 },
+      { q: "'त्याच्या बोलण्यात फार मोठेपणा नव्हता.' - 'मोठेपणा' या नामाचा प्रकार ओळखा.", opt: ["विशेषणसाधित भाववाचक नाम", "सामान्यनाम", "धातुसाधित", "सर्वनाम"], ans: 0 },
+      { q: "'विधीविशेषण' वाक्यात कोठे येते?", opt: ["नेहमी नामाच्या आधी", "नेहमी नामाच्या नंतर", "वाक्याच्या सुरुवातीलाच", "क्रियापदाच्या नंतर"], ans: 1 },
+      { q: "विभक्तीच्या प्रत्ययांमुळे नामाच्या किंवा सर्वनामाच्या मूळ रूपात होणाऱ्या विकाराला काय म्हणतात?", opt: ["संधी", "सामान्यरूप", "समास", "प्रत्यय"], ans: 1 },
+      { q: "'मुलांनी गुरूंना वंदावे.' या वाक्यातील 'गुरूंना' या शब्दाची विभक्ती कोणती?", opt: ["द्वितीया", "तृतीया", "चतुर्थी (कर्म/दान)", "सप्तमी"], ans: 2 },
+      { q: "'घरावरून विमान गेले.' - या वाक्यातील 'घरावरून' मधील कारकार्थ कोणता आहे?", opt: ["अपादान (वियोग)", "अधिकरण (स्थान/प्रसर)", "करण", "कर्म"], ans: 1 },
+      { q: "खालीलपैकी कोणत्या विभक्तीला प्रत्यय नसतो?", opt: ["प्रथमा", "द्वितीया", "संबोधन", "सप्तमी"], ans: 0 },
+      { q: "'तो बैलाला मारतो.' - 'बैलाला' या शब्दाची विभक्ती व कारकार्थ ओळखा.", opt: ["द्वितीया - कर्म", "चतुर्थी - संप्रदान", "तृतीया - करण", "पंचमी - अपादान"], ans: 0 },
+      { q: "'त, ई, आ' हे प्रत्यय कोणत्या विभक्तीचे आहेत?", opt: ["पंचमी", "षष्ठी", "सप्तमी", "तृतीया"], ans: 2 },
+      { q: "षष्ठी विभक्तीचा मुख्य उपपदार्थ/कारकार्थ कोणता मानला जातो?", opt: ["संबंध", "करण", "अपादान", "अधिकरण"], ans: 0 },
+      { q: "'चाकूने आंबा कापला.' या वाक्यातील 'चाकूने' या पदाचा कारकार्थ काय आहे?", opt: ["कर्ता", "कर्म", "करण (साधन)", "अपादान"], ans: 2 },
+      { q: "मराठीतील 'द्रविडियन' मानला जाणारा स्वतंत्र वर्ण कोणता?", opt: ["ळ", "श", "ज्ञ", "ह"], ans: 0 }
+    ],
+
+    maths: [
+      { q: "A एक काम १२ दिवसांत पूर्ण करतो आणि B तेच काम २४ दिवसांत करतो, तर दोघे मिळून ते काम किती दिवसांत पूर्ण करतील?", opt: ["६ दिवस", "८ दिवस", "१० दिवस", "१६ दिवस"], ans: 1 },
+      { q: "१२ मजूर एक काम १५ दिवसांत संपवतात, तर तेच काम २० मजूर किती दिवसांत संपवतील?", opt: ["९ दिवस", "१० दिवस", "१२ दिवस", "८ दिवस"], ans: 0 },
+      { q: "A, B आणि C मिळून एक काम ४ दिवसांत करतात. A एकटा १२ दिवसांत व B एकटा १८ दिवसांत करतो, तर C एकटा ते काम किती दिवसांत करेल?", opt: ["९ दिवस", "१० दिवस", "१२ दिवस", "१५ दिवस"], ans: 0 },
+      { q: "ताशी ७२ किमी वेगाने धावणारी १८० मीटर लांबीची आगगाडी एका खांबाला किती सेकंदात ओलांडेल?", opt: ["७ सेकंद", "८ सेकंद", "९ सेकंद", "१० सेकंद"], ans: 2 },
+      { q: "दोन नळ A आणि B एक टाकी अनुक्रमे २० मिनिटे व ३० मिनिटांत भरतात. दोन्ही नळ एकत्र सुरू केल्यास टाकी किती वेळात भरेल?", opt: ["१० मिनिटे", "१२ मिनिटे", "१५ मिनिटे", "१८ मिनिटे"], ans: 1 },
+      { q: "(०.२५) चा वर्ग (Square) किती आहे?", opt: ["०.५", "०.०६२५", "०.६२५", "०.००६२५"], ans: 1 },
+      { q: "(०.०९) चे वर्गमूळ (Square Root) काय येईल?", opt: ["०.३", "०.०३", "०.००३", "३.०"], ans: 0 },
+      { q: "√(०.०००१४४) चे अचूक मूल्य किती?", opt: ["०.१२", "०.०१२", "०.००१२", "०.०००१२"], ans: 1 },
+      { q: "(०.२) चा घन (Cube) किती असेल?", opt: ["०.८", "०.०८", "०.००८", "०.०००८"], ans: 2 },
+      { q: "∛(०.०००२१६) ची किंमत काय आहे?", opt: ["०.६", "०.०६", "०.००६", "०.०००६"], ans: 1 },
+      { q: "(१.५) चा वर्ग किती होतो?", opt: ["२.२५", "२२.५", "०.२२५", "२२५"], ans: 0 },
+      { q: "(०.०५) चा घन (Cube) किती?", opt: ["०.०००१२५", "०.००१२५", "०.०१२५", "०.१२५"], ans: 0 },
+      { q: "भागाकार सोडवा: ०.४८ ÷ ०.००१२ = ?", opt: ["४०", "४००", "४०००", "०.४"], ans: 1 },
+      { q: "१४.४ ÷ ०.०१२ = ?", opt: ["१२०", "१२००", "१२०००", "१२"], ans: 1 },
+      { q: "√(१.६९) + √(०.४९) = ?", opt: ["१.८", "२.०", "२.२", "१.९"], ans: 1 },
+      { q: "एक काम काही माणसे ६० दिवसांत करतात. जर ८ माणसे जास्त असती तर काम १० दिवस आधी संपले असते, तर सुरुवातीला किती माणसे होती?", opt: ["३०", "४०", "५०", "६०"], ans: 1 },
+      { q: "एक पाण्याची टाकी भरण्यास नळाला ६ तास लागतात; परंतु तळाला गळती असल्यामुळे टाकी भरण्यास ८ तास लागतात. तर भरलेली टाकी गळतीमुळे किती तासांत पूर्ण रिकामी होईल?", opt: ["२४ तास", "२० तास", "१८ तास", "१२ तास"], ans: 0 },
+      { q: "ताशी ५४ किमी वेगाचे रूपांतर मीटर प्रति सेकंद (m/s) मध्ये करा.", opt: ["१२ m/s", "१५ m/s", "१८ m/s", "२० m/s"], ans: 1 },
+      { q: "३०० मीटर लांबीची गाडी ताशी ९० किमी वेगाने २०० मीटर लांबीचा पूल किती वेळात ओलांडेल?", opt: ["१५ सेकंद", "२० सेकंद", "२५ सेकंद", "३० सेकंद"], ans: 1 },
+      { q: "(०.८) चा वर्ग वजा (०.६) चा वर्ग = ?", opt: ["०.२८", "०.२", "०.०२८", "०.१४"], ans: 0 },
+      { q: "∛(०.०२७) ÷ √(०.०९) = ?", opt: ["०.१", "१.०", "१०", "०.०१"], ans: 1 },
+      { q: "जर x/०.१६ = ०.१६/x तर x ची किंमत किती?", opt: ["०.१६", "०.०२५६", "०.०४", "०.४"], ans: 0 },
+      { q: "A ची कार्यक्षमता B पेक्षा दुप्पट आहे. दोघे मिळून एक काम १४ दिवसांत करतात, तर A एकटा ते काम किती दिवसांत करेल?", opt: ["२१ दिवस", "२८ दिवस", "४२ दिवस", "१४ दिवस"], ans: 0 },
+      { q: "एका कारचा वेग ताशी ४० किमी वरून ताशी ६० किमी केला, तर समान अंतर कापण्यासाठी लागणारा वेळ किती टक्क्यांनी कमी होईल?", opt: ["२०%", "३३.३३%", "२५%", "५०%"], ans: 1 },
+      { q: "०.००६४ चे वर्गमूळ आणि ०.०६४ चे घनमूळ यांचा गुणाकार किती?", opt: ["०.०३२", "०.३२", "०.००३२", "०.०४"], ans: 0 }
+    ],
+
+    gk: [
+      { q: "महाराष्ट्र राज्य पोलीस दलाचे सर्वोच्च पद कोणते आहे?", opt: ["पोलीस आयुक्त", "पोलीस महासंचालक (DGP)", "अपर पोलीस महासंचालक (ADGP)", "पोलीस उपमहानिरीक्षक (DIG)"], ans: 1 },
+      { q: "महाराष्ट्र पोलीस दलाच्या ध्वजावर अभय आणि संरक्षणाचे प्रतीक म्हणून कोणत्या चिन्हाचा समावेश आहे?", opt: ["पंचकोनी तारा आणि हाताचा पंजा", "कमळ", "सिंह", "अशोक स्तंभ"], ans: 0 },
+      { q: "महाराष्ट्र पोलीस अधिनियम (Maharashtra Police Act) कोणत्या वर्षी मंजूर करण्यात आला?", opt: ["१९४७", "१९५०", "१९५१", "१९६०"], ans: 2 },
+      { q: "सायबर गुन्हेगारीवर नियंत्रण ठेवण्यासाठी महाराष्ट्रात 'महाराष्ट्र सायबर' चे मुख्यालय कोठे आहे?", opt: ["पुणे", "नवी मुंबई / मुंबई", "नागपूर", "नाशिक"], ans: 1 },
+      { q: "गुन्हे अन्वेषण विभाग (CID) चे महाराष्ट्र राज्याचे मुख्य मुख्यालय कोणत्या शहरात आहे?", opt: ["मुंबई", "पुणे", "नागपूर", "छ. संभाजीनगर"], ans: 1 },
+      { q: "भारतीय राज्यघटनेतील कोणत्या कलमानुसार 'कायद्यापुढे सर्व समान' (Equality before law) मानले जाते?", opt: ["कलम १४", "कलम १९", "कलम २१", "कलम ३२"], ans: 0 },
+      { q: "घटनेच्या कोणत्या कलमान्वये नागरिकांना 'घटनात्मक उपाययोजनेचा अधिकार' (Right to Constitutional Remedies) मिळतो?", opt: ["कलम २२६", "कलम ३२", "कलम ३०", "कलम २१A"], ans: 1 },
+      { q: "भारतीय संविधानाची मूळ 'उद्देशपत्रिका' (Preamble) कोणत्या देशाच्या संविधानावरून प्रेरित आहे?", opt: ["ब्रिटन", "अमेरिकेची संयुक्त संस्थाने (USA)", "आयर्लंड", "कॅनडा"], ans: 1 },
+      { q: "महाराष्ट्रात 'फोर्स वन' (Force One) या विशेष कमांडो दलाची स्थापना कोणत्या घटनेनंतर करण्यात आली?", opt: ["१९९३ मुंबई बॉम्बस्फोट", "२६/११ मुंबई दहशतवादी हल्ला", "कारगिल युद्ध", "अक्षरधाम हल्ला"], ans: 1 },
+      { q: "महाराष्ट्रातील सर्वाधिक लांबीची पश्चिमवाहिनी नदी कोणती?", opt: ["तापी", "नर्मदा", "वैतरणा", "उल्हास"], ans: 0 },
+      { q: "महाराष्ट्राचे 'पठार' प्रामुख्याने कोणत्या खडकापासून बनलेले आहे?", opt: ["ग्रॅनाइट", "बेसाल्ट", "जांभा (Laterite)", "संगमरवर"], ans: 1 },
+      { q: "सह्याद्री पर्वतास युनेस्कोने (UNESCO) जागतिक वारसा स्थळाचा दर्जा कोणत्या वर्षी दिला?", opt: ["२००८", "२०१०", "२०१२", "२०१५"], ans: 2 },
+      { q: "१८५७ च्या उठावात अहमदनगर जिल्ह्यातून भिल्लांचे नेतृत्व कोणी केले होते?", opt: ["राघोजी भांगरे", "भागोजी नाईक", "उमाजी नाईक", "तांत्या भिल्ल"], ans: 1 },
+      { q: "छत्रपती शिवाजी महाराजांनी सर्वप्रथम जिंकलेला तोरणा किल्ला कोणत्या तालुक्यात येतो?", opt: ["हवेली", "वेल्हे (राजगड)", "भोर", "मुळशी"], ans: 1 },
+      { q: "भारताचे राष्ट्रीय मानवाधिकार आयोग (NHRC) कोणत्या वर्षी स्थापन झाले?", opt: ["१९९०", "१९९३", "१९९५", "२०००"], ans: 1 },
+      { q: "संसदेच्या संयुक्त बैठकीचे अध्यक्षस्थान (Joint Sitting) कोण भूषवतात?", opt: ["राष्ट्रपती", "उपराष्ट्रपती", "लोकसभा अध्यक्ष (Speaker)", "पंतप्रधान"], ans: 2 },
+      { q: "महाराष्ट्रात पोलीस उपअधीक्षक / सहाय्यक पोलीस आयुक्त (DySP/ACP) या पदांची थेट निवड कोणत्या आयोगामार्फत होते?", opt: ["UPSC", "MPSC", "गृह मंत्रालय", "पोलीस भरती मंडळ"], ans: 1 },
+      { q: "भारतातील सर्वाधिक सागरी किनारा (Coastline) लाभलेले राज्य कोणते?", opt: ["महाराष्ट्र", "गुजरात", "आंध्र प्रदेश", "तमिळनाडू"], ans: 1 },
+      { q: "भारतातील पहिल्या मुख्य निवडणूक आयुक्तांचे नाव काय होते?", opt: ["टी. एन. शेषन", "सुकुमार सेन", "सुनील अरोरा", "के. व्ही. सुंदरम"], ans: 1 },
+      { q: "पोलीस पाटलाची नेमणूक करण्याचे अधिकार कोणाकडे असतात?", opt: ["उपविभागीय दंडाधिकारी (SDO/प्रांत)", "तहसीलदार", "जिल्हा पोलीस अधीक्षक", "सरपंच"], ans: 0 },
+      { q: "महाराष्ट्र गुप्तवार्ता प्रबोधिनी (State Intelligence Academy - SIA) कोठे स्थित आहे?", opt: ["नाशिक", "पुणे", "नागपूर", "मुंबई"], ans: 1 },
+      { q: "भारतीय पुरावा कायदा (Indian Evidence Act) मूळतः कोणत्या वर्षी लागू करण्यात आला होता?", opt: ["१८६०", "१८६१", "१८७२", "१९७३"], ans: 2 },
+      { q: "महाराष्ट्रातील 'दख्खनच्या पठाराने' राज्याचा सुमारे किती टक्के भूभाग व्यापला आहे?", opt: ["७०%", "८०%", "८६%", "९५%"], ans: 2 },
+      { q: "महात्मा गांधींनी 'चले जाव' (Quit India) चळवळीची घोषणा ८ ऑगस्ट १९४२ रोजी मुंबईतील कोणत्या मैदानावरून केली?", opt: ["शिवाजी पार्क", "गोवालिया टँक मैदान (ऑगस्ट क्रांती मैदान)", "आझाद मैदान", "क्रॉस मैदान"], ans: 1 },
+      { q: "पोलीस खात्याशी संबंधित 'CRPC' चे रूपांतर आता कोणत्या नवीन भारतीय कायद्यात झाले आहे?", opt: ["भारतीय न्याय संहिता", "भारतीय नागरिक सुरक्षा संहिता (BNSS)", "भारतीय साक्ष अधिनियम", "भारतीय सुरक्षा कायदा"], ans: 1 }
+    ],
+
+    reasoning: [
+      { q: "घड्याळात ८ वाजून २० मिनिटे झाली असता दोन्ही काट्यांमध्ये किती अंशांचा कोन (Angle) असेल?", opt: ["१२०°", "१३०°", "१४०°", "१५०°"], ans: 1 },
+      { q: "५ आणि ६ च्या दरम्यान घड्याळाचे दोन्ही काटे तंतोतंत एकमेकांच्या विरुद्ध (१८०° कोनात) कोणत्या वेळी येतील?", opt: ["५ वाजून ५० मिनिटे", "५ वाजून ६० मिनिटे (६:००)", "५ वाजून ५४ ६/११ मिनिटे", "५ वाजून ४५ मिनिटे"], ans: 1 },
+      { q: "एका घड्याळात आरशातील प्रतिमेत ९ वाजून २५ मिनिटे दिसत आहेत, तर घड्याळाची खरी वेळ कोणती?", opt: ["२:३५", "३:२५", "२:२५", "३:३५"], ans: 0 },
+      { q: "घड्याळात ३:४० वाजता पाण्याच्या प्रतिमेत (Water Image) अंदाजे किती वाजलेले दिसतील?", opt: ["२:५०", "८:२०", "९:५०", "१:१०"], ans: 0 },
+      {
+        q: "वेन आकृती ओळखा: 'न्यायाधीश, चोर, गुन्हेगार' यांचा तर्कसंगत संबंध कोणता?",
+        diagram: `<svg width="180" height="90" viewBox="0 0 180 90">
+                    <circle cx="70" cy="45" r="35" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="70" cy="45" r="20" fill="none" stroke="#ef4444" stroke-width="2"/>
+                    <circle cx="140" cy="45" r="22" fill="none" stroke="#10b981" stroke-width="2"/>
+                  </svg>`,
+        opt: ["गुन्हेगाराच्या आत चोर, न्यायाधीश स्वतंत्र", "तिन्ही एकमेकांत छेदणारे", "एकामध्ये एक तीन वर्तुळे", "तीनही स्वतंत्र"],
+        ans: 0
+      },
+      {
+        q: "वेन आकृती: 'महिला, माता, डॉक्टर' यांचा योग्य संबंध कसा दर्शवाल?",
+        diagram: `<svg width="180" height="90" viewBox="0 0 180 90">
+                    <circle cx="80" cy="45" r="38" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    <circle cx="75" cy="45" r="22" fill="none" stroke="#ec4899" stroke-width="2"/>
+                    <circle cx="120" cy="45" r="26" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                  </svg>`,
+        opt: ["महिलांच्या आत सर्व माता, आणि डॉक्टर दोघांना छेदणारे", "तीन स्वतंत्र वर्तुळे", "एकामध्ये एक तीन वर्तुळे", "तिन्ही पूर्ण छेदणारे"],
+        ans: 0
+      },
+      { q: "घड्याळाचा तास काटा दुपारी १२:०० ते सायंकाळी ५:१० पर्यंत किती अंश (Degrees) फिरेल?", opt: ["१५०°", "१५५°", "१६०°", "१६५°"], ans: 1 },
+      { q: "दुपारी २:१५ वाजता घड्याळाच्या दोन काट्यांमधील कोन किती असेल?", opt: ["२२.५°", "३०°", "३७.५°", "४५°"], ans: 0 },
+      { q: "एका दिवसात घड्याळाचे दोन काटे काटकोनात (९०° कोनात) एकूण किती वेळा येतात?", opt: ["२२ वेळा", "२४ वेळा", "४४ वेळा", "४८ वेळा"], ans: 2 },
+      {
+        q: "वेन आकृती: 'इंजिनिअर, पदवीधर, खेळाडू' यांचा सर्वात अचूक संबंध कोणता?",
+        diagram: `<svg width="180" height="90" viewBox="0 0 180 90">
+                    <circle cx="70" cy="45" r="25" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    <circle cx="110" cy="45" r="25" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="90" cy="65" r="25" fill="none" stroke="#10b981" stroke-width="2"/>
+                  </svg>`,
+        opt: ["तिन्ही वर्तुळे एकमेकांना अंशतः छेदतात", "एकामध्ये एक तीन वर्तुळे", "दोन स्वतंत्र एक आत", "तीनही स्वतंत्र"],
+        ans: 0
+      },
+      { q: "१०:०० वाजून किती मिनिटांनी घड्याळाचे दोन्ही काटे एकत्र (०° कोनात) येतील?", opt: ["१० वाजून ५० मिनिटे", "१० वाजून ५४ ६/११ मिनिटे", "१० वाजून ५२ ८/११ मिनिटे", "१० वाजून ४५ मिनिटे"], ans: 1 },
+      { q: "एक घड्याळ प्रत्येक तासाला ३ मिनिटे पुढे जाते. सोमवारी सकाळी ८:०० वाजता योग्य वेळ लावली, तर बुधवारी सकाळी ८:०० वाजता ते कोणती वेळ दाखवेल?", opt: ["९:००", "१०:००", "१०:२४", "१०:४८"], ans: 2 },
+      {
+        q: "वेन आकृती ओळखा: 'राज्य, देश, जिल्हा' या संकल्पनांचा योग्य क्रम कोणता?",
+        diagram: `<svg width="180" height="90" viewBox="0 0 180 90">
+                    <circle cx="90" cy="45" r="40" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="90" cy="45" r="26" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    <circle cx="90" cy="45" r="14" fill="none" stroke="#10b981" stroke-width="2"/>
+                  </svg>`,
+        opt: ["एकामध्ये एक तीन संकेंद्री वर्तुळे", "तीन स्वतंत्र वर्तुळे", "दोन छेदणारी एक स्वतंत्र", "यांपैकी नाही"],
+        ans: 0
+      },
+      { q: "घड्याळात ७ वाजून १५ मिनिटे झाली असता मोठा कोन (Reflex Angle) किती अंशांचा असेल?", opt: ["१२७.५°", "२३२.५°", "२४०°", "१३०°"], ans: 1 },
+      { q: "४ वाजून किती मिनिटांनी दोन्ही काट्यांमध्ये काटकोन (९०°) तयार होईल?", opt: ["४ वाजून ५ ५/११ मि. आणि ४ वाजून ३८ २/११ मि.", "४ वाजून ५ मिनिटे", "४ वाजून ३५ मिनिटे", "४ वाजून ४० मिनिटे"], ans: 0 },
+      {
+        q: "वेन आकृती: 'भाषा, इंग्रजी, कन्नड' चा संबंध कसा असेल?",
+        diagram: `<svg width="180" height="90" viewBox="0 0 180 90">
+                    <circle cx="90" cy="45" r="38" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="70" cy="45" r="16" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    <circle cx="110" cy="45" r="16" fill="none" stroke="#10b981" stroke-width="2"/>
+                  </svg>`,
+        opt: ["भाषेच्या मोठ्या वर्तुळात इंग्रजी व कन्नड स्वतंत्र", "तिन्ही स्वतंत्र", "एकामध्ये एक तीन", "सर्व छेदणारे"],
+        ans: 0
+      },
+      { q: "दुपारी १ वाजून २० मिनिटांनी आरशातील प्रतिमेत काय वेळ दिसेल?", opt: ["१०:४०", "११:४०", "१०:२०", "११:२०"], ans: 0 },
+      { q: "घड्याळाचा मिनिट काटा ३५ मिनिटांत किती अंश पुढे सरकतो?", opt: ["१७५°", "२१०°", "२४०°", "१५०°"], ans: 1 },
+      { q: "घड्याळाचा तास काटा ३५ मिनिटांत किती अंश पुढे सरकतो?", opt: ["१५.५°", "१७.५°", "२०°", "३५°"], ans: 1 },
+      {
+        q: "वेन आकृती: 'सस्तन प्राणी, गाय, कावळा' यांचा योग्य संबंध ओळखा.",
+        diagram: `<svg width="180" height="90" viewBox="0 0 180 90">
+                    <circle cx="70" cy="45" r="35" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="70" cy="45" r="20" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    <circle cx="140" cy="45" r="20" fill="none" stroke="#10b981" stroke-width="2"/>
+                  </svg>`,
+        opt: ["सस्तन प्राण्यात गाय, कावळा पूर्णपणे बाहेर स्वतंत्र", "तीनही स्वतंत्र", "एकामध्ये एक तीन", "तिन्ही छेदणारे"],
+        ans: 0
+      },
+      { q: "घड्याळात ९:३० वाजले असता दोन्ही काट्यांमधील लघुकोन (Acute Angle) किती असेल?", opt: ["१०५°", "९०°", "७५°", "१२०°"], ans: 0 },
+      { q: "एका आठवड्यात (७ दिवसांत) घड्याळाचे दोन्ही काटे किती वेळा एकमेकांवर सरळ रेषेत १८०° कोनात येतात?", opt: ["१५४ वेळा", "१६८ वेळा", "१४४ वेळा", "१६० वेळा"], ans: 0 },
+      {
+        q: "वेन आकृती: 'शिक्षक, लेखक, संगीतकार' चा संबंध काय दर्शवतो?",
+        diagram: `<svg width="180" height="90" viewBox="0 0 180 90">
+                    <circle cx="70" cy="45" r="25" fill="none" stroke="#ec4899" stroke-width="2"/>
+                    <circle cx="110" cy="45" r="25" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="90" cy="65" r="25" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                  </svg>`,
+        opt: ["तिन्ही वर्तुळे एकमेकांना सामाईक छेदतात", "तीन स्वतंत्र वर्तुळे", "एकामध्ये एक तीन", "दोन स्वतंत्र एक बाहेर"],
+        ans: 0
+      },
+      { q: "घड्याळात ५:१५ वाजले असता दोन्ही काट्यांमधील कोन किती असेल?", opt: ["६०°", "६७.५°", "७२.५°", "८०°"], ans: 1 },
+      { q: "१२ तासांत घड्याळाचे काटे किती वेळा सरळ रेषेत (०° किंवा १८०°) असतात?", opt: ["११ वेळा", "२२ वेळा", "२४ वेळा", "१२ वेळा"], ans: 1 }
+    ]
+  };
+
+  let activeTopic = 'marathi';
+  let qList = [];
+  let currentIndex = 0;
+  let examScore = 0;
+  let userChoices = [];
+  let currentSelection = null;
+  let isMegaExam = false;
+  let timerInterval = null;
+  let remainingTime = 90 * 60;
+
+  const topicNames = {
+    marathi: "मराठी व्याकरण",
+    maths: "अंकगणित",
+    gk: "सामान्य ज्ञान (GK)",
+    reasoning: "बुद्धिमत्ता चाचणी",
+    mega: "पोलीस भरती महा-पेपर (१०० प्रश्न)"
+  };
+
+  function loadExamTopic(topicKey) {
+    initAudioEngine();
+    activeTopic = topicKey;
+    qList = database[topicKey];
+    isMegaExam = false;
+    currentIndex = 0;
+    examScore = 0;
+    userChoices = [];
+    currentSelection = null;
+
+    document.getElementById('timerDisplay').classList.add('hidden');
+    document.getElementById('topicBadge').innerText = topicNames[topicKey];
+    document.querySelectorAll('.main-container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('quizScreen').classList.remove('hidden');
+
+    renderQuestion();
+  }
+
+  function triggerMegaExam() {
+    initAudioEngine();
+    let allDone = true;
+    for (const key in completedSections) {
+      if (!completedSections[key]) allDone = false;
+    }
+
+    if (!allDone) {
+      alert("मुख्य महा-पेपर अनलॉक करण्यासाठी आधी वरील चारही विषयांचे २५-२५ प्रश्न सोडवा!");
+      return;
+    }
+
+    activeTopic = 'mega';
+    qList = [...database.marathi, ...database.maths, ...database.gk, ...database.reasoning].sort(() => Math.random() - 0.5);
+    isMegaExam = true;
+    currentIndex = 0;
+    examScore = 0;
+    userChoices = [];
+    currentSelection = null;
+    remainingTime = 90 * 60;
+
+    document.getElementById('topicBadge').innerText = topicNames['mega'];
+    document.getElementById('timerDisplay').classList.remove('hidden');
+    document.querySelectorAll('.main-container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('quizScreen').classList.remove('hidden');
+
+    startExamTimer();
+    renderQuestion();
+  }
+
+  function startExamTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    const display = document.getElementById('timerDisplay');
+
+    timerInterval = setInterval(() => {
+      remainingTime--;
+      const min = Math.floor(remainingTime / 60);
+      const sec = remainingTime % 60;
+      display.innerText = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+
+      if (remainingTime <= 0) {
+        clearInterval(timerInterval);
+        alert("परीक्षा वेळ संपली आहे! पेपर आपोआप सबमिट होत आहे.");
+        showExamResult();
+      }
+    }, 1000);
+  }
+
+  function renderQuestion() {
+    const qData = qList[currentIndex];
+    const total = qList.length;
+
+    document.getElementById('progressBar').style.width = `${(currentIndex / total) * 100}%`;
+    document.getElementById('qProgress').innerText = `प्रश्न: ${currentIndex + 1} / ${total}`;
+    document.getElementById('qText').innerText = `${currentIndex + 1}. ${qData.q}`;
+
+    const diag = document.getElementById('diagramBox');
+    if (qData.diagram) {
+      diag.innerHTML = qData.diagram;
+      diag.classList.remove('hidden');
+    } else {
+      diag.classList.add('hidden');
+      diag.innerHTML = '';
+    }
+
+    const optionsContainer = document.getElementById('optionsList');
+    optionsContainer.innerHTML = '';
+
+    qData.opt.forEach((optText, index) => {
+      const li = document.createElement('li');
+      li.className = 'option-row';
+      li.innerText = optText;
+      li.onclick = () => {
+        initAudioEngine();
+        currentSelection = index;
+        document.querySelectorAll('.option-row').forEach(el => el.classList.remove('selected'));
+        li.classList.add('selected');
+      };
+      optionsContainer.appendChild(li);
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  function submitAndNext() {
+    initAudioEngine();
+    if (currentSelection === null) {
+      alert("कृपया एक पर्याय निवडून पुढे जा.");
+      return;
+    }
+
+    const isCorrect = currentSelection === qList[currentIndex].ans;
+    userChoices.push(currentSelection);
+
+    if (isCorrect) {
+      examScore++;
+      playTone('correct');
+      speakVoice("साहिल सांखे, तुम्ही पोलीस बनलात!");
+    } else {
+      playTone('wrong');
+      speakVoice("साहिल, जिद्द नको सोडू!");
+    }
+
+    currentSelection = null;
+    currentIndex++;
+
+    setTimeout(() => {
+      if (currentIndex < qList.length) {
+        renderQuestion();
+      } else {
+        document.getElementById('progressBar').style.width = "100%";
+        if (timerInterval) clearInterval(timerInterval);
+        if (!isMegaExam) completedSections[activeTopic] = true;
+        showExamResult();
+      }
+    }, 600);
+  }
+
+  function showExamResult() {
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.remove('hidden');
+
+    document.getElementById('finalScore').innerText = `${examScore} / ${qList.length}`;
+    const remark = document.getElementById('evalRemark');
+    const ratio = examScore / qList.length;
+
+    if (ratio >= 0.85) {
+      remark.innerHTML = `<span style="color: var(--success);">अभिनंदन! उत्कृष्ट गुणवत्ता! पोलीस भरतीत तुमची अंतिम निवड निश्चित आहे. 🔥</span>`;
+      speakVoice("अभिनंदन! उत्कृष्ट निकाल लागला आहे!");
+    } else if (ratio >= 0.60) {
+      remark.innerHTML = `<span style="color: var(--gold-light);">उत्तम प्रयत्न! अजून थोडा सराव करून ९०+ गुणांचे उद्दिष्ट गाठा.</span>`;
+    } else {
+      remark.innerHTML = `<span style="color: var(--danger);">कठीण घटकांवर अधिक सरावाची व वेळ व्यवस्थापनाची गरज आहे.</span>`;
+    }
+  }
+
+  function renderReview() {
+    document.getElementById('resultScreen').classList.add('hidden');
+    document.getElementById('reviewScreen').classList.remove('hidden');
+
+    const container = document.getElementById('reviewContainer');
+    container.innerHTML = "";
+
+    let allCorrect = true;
+    qList.forEach((item, i) => {
+      if (userChoices[i] !== item.ans) {
+        allCorrect = false;
+        const div = document.createElement('div');
+        div.className = 'review-card';
+        div.innerHTML = `
+          <p><strong>प्र. ${i+1}:</strong> ${item.q}</p>
+          <p class="wrong-txt">❌ तुमचे उत्तर: ${item.opt[userChoices[i]] !== undefined ? item.opt[userChoices[i]] : 'अनुत्तरित'}</p>
+          <p class="correct-txt">✅ अचूक उत्तर: ${item.opt[item.ans]}</p>
+        `;
+        container.appendChild(div);
+      }
+    });
+
+    if (allCorrect) {
+      container.innerHTML = `<div style="text-align: center; color: var(--success); padding: 25px; font-weight: 700;">अविश्वसनीय! तुमचे सर्व प्रश्न बरोबर आले आहेत! 🏆</div>`;
+    }
+  }
+</script>
+</body>
+</html>
